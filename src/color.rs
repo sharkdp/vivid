@@ -66,6 +66,12 @@ impl Color {
     pub fn from_hex_str(hex_str: &str) -> Result<Color> {
         let parse_error = || VividError::ColorParseError(hex_str.to_string());
 
+        // Check this up front: the slicing below would panic on a multi-byte
+        // character, and `from_str_radix` would accept a leading '+' sign.
+        if !hex_str.bytes().all(|b| b.is_ascii_hexdigit()) {
+            return Err(parse_error());
+        }
+
         if hex_str.len() == 6 {
             let r = u8::from_str_radix(&hex_str[0..2], 16).map_err(|_| parse_error())?;
             let g = u8::from_str_radix(&hex_str[2..4], 16).map_err(|_| parse_error())?;
@@ -158,6 +164,10 @@ mod tests {
         assert!(Color::from_hex_str("4e").is_err());
         assert!(Color::from_hex_str("ffggff").is_err());
         assert!(Color::from_hex_str("ff ").is_err());
+        assert!(Color::from_hex_str("+f+f+f").is_err());
+        assert!(Color::from_hex_str("+ff").is_err());
+        assert!(Color::from_hex_str("a\u{e9}\u{e9}a").is_err());
+        assert!(Color::from_hex_str("\u{e9}f").is_err());
     }
 
     #[test]
