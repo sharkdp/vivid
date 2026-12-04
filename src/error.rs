@@ -13,6 +13,7 @@ pub enum VividError {
     ColorParseError(String),
     DuplicateFileType(String),
     CouldNotLoadDatabaseFrom(String),
+    EmptyDatabaseFile,
     CouldNotFindTheme(String),
     CouldNotLoadTheme(String),
     NoThemeProvided,
@@ -35,6 +36,7 @@ impl Display for VividError {
             VividError::CouldNotLoadDatabaseFrom(path) => {
                 write!(fmt, "Could not load filetypes database from '{}'.", path)
             }
+            VividError::EmptyDatabaseFile => write!(fmt, "Filetypes database is empty"),
             VividError::CouldNotFindTheme(name) => write!(fmt, "Could not find theme '{}'.", name),
             VividError::CouldNotLoadTheme(path) => write!(fmt, "Could not load theme '{}'.", path),
             VividError::NoThemeProvided => write!(

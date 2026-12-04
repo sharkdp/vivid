@@ -34,7 +34,7 @@ impl FileTypes {
 
     fn from_string(contents: &str) -> Result<FileTypes> {
         let docs = YamlLoader::load_from_str(contents)?;
-        let doc = &docs[0];
+        let doc = docs.first().ok_or(VividError::EmptyDatabaseFile)?;
 
         Self::get_mapping(doc, &vec![])
     }
@@ -121,5 +121,11 @@ mod tests {
             vec!["bar".to_string(), "baz".to_string()],
             ft.mapping["*.ext3"]
         );
+    }
+
+    #[test]
+    fn empty_database() {
+        assert!(FileTypes::from_string("").is_err());
+        assert!(FileTypes::from_string("# only a comment\n").is_err());
     }
 }
