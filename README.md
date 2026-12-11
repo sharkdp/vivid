@@ -133,6 +133,7 @@ alias ls="gls --color"
 ### On other distributions
 
 Check out the [release page](https://github.com/sharkdp/vivid/releases) for binary builds.
+The binary archives do not include shell completion scripts.
 
 ### From source
 
