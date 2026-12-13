@@ -7,7 +7,7 @@ colors:
   overlay: "f2e9e1"
   muted: "9893a5"
   subtle: "797593"
-  text: "575279"
+  text: "464261"
   love: "b4637a"
   gold: "ea9d34"
   rose: "d7827e"
@@ -32,15 +32,15 @@ core:
   multi_hard_link: {}
 
   fifo:
-    foreground: text
+    foreground: surface
     background: pine
 
   socket:
-    foreground: text
+    foreground: surface
     background: rose
 
   door:
-    foreground: text
+    foreground: surface
     background: rose
 
   block_device:
@@ -52,12 +52,11 @@ core:
     background: surface
 
   broken_symlink:
-    foreground: text
+    foreground: surface
     background: rose
 
   missing_symlink_target:
-    foreground: text
-    background: rose
+    foreground: rose
 
   setuid: {}
 
@@ -77,7 +76,7 @@ core:
 
 text:
   special:
-    foreground: base
+    foreground: surface
     background: gold
 
   todo:
